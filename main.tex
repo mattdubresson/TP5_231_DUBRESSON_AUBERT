@@ -1,0 +1,76 @@
+\documentclass[a4paper,12pt,notitlepage,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[greek,english,french]{babel}
+\usepackage[cyr]{aeguill}
+\usepackage{enumitem}
+\usepackage{float}
+\AtBeginDocument{
+   \renewcommand\tablename{\textsc{Tableau}}
+   \renewcommand\figurename{\textsc{Figure}}
+}
+\usepackage{graphicx}          
+\usepackage{tabularx} 
+\usepackage{multirow}   
+\usepackage{color}
+\definecolor{ENSblue}{RGB}{0,119,139}
+\usepackage[backref=true,colorlinks=true,linkcolor=ENSblue,urlcolor=ENSblue]{hyperref}
+\addtolength{\textwidth}{4cm}
+\addtolength{\oddsidemargin}{-2cm}
+\addtolength{\topmargin}{-1.8cm}
+\addtolength{\textheight}{3.6cm}
+\usepackage{verbatim}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{amsmath,amssymb}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\author{Dubresson Matteo / Aubert Maxence} 
+\title{TP 4/5 Opérations sur processeur, exécution séquentielle et linéaire}
+\date{}
+\pagestyle{plain}
+\begin{document}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{TP Processeur} % à gauche
+\fancyhead[R]{Matteo Maxence} % à droite
+\fancyfoot[C]{\thepage} % numéro de page centré
+\maketitle
+\vspace{1 cm}
+\begin{center}
+--  \today~ --
+\end{center}
+\vspace{1 cm}
+\tableofcontents
+
+
+
+\maketitle
+
+\bigskip
+
+\section{Réalisation de l'additionneur et du soustracteur}
+
+Dans le but de compléter les opérations du processeur réalisé à la séance précédente, on réalise les modules additionneurs et soustracteurs permettant de réaliser l'addition et la soustarction en binaire de deux registres (cf code fourni)
+
+\bigskip
+
+\section{Fetching stage du CPU}
+
+Le fetching stage consiste à récupérer les instructions en mémoire à l’aide du compteur. Il permet d’alimenter en continu les autres étapes pour assurer une exécution fluide. Sans cette phase, le processeur ne pourrait pas fonctionner efficacement. \\
+On code ensuite un module permetant de générer un programming counter qui s'incrémente à chaque coup d'horloge
+\\
+Après on code un module permettant de stocker les instructions du programme fournir leurs adresses correspondant à celle du PC.
+
+\newpage
+
+\section{Fréquence d’horloge et performance}
+Le signal CLK vient de la carte FPGA. C’est un oscillateur qui génère automatiquement un signal d’horloge rapide (par exemple 100 MHz).
+\\ \\
+Vivado connaît sa fréquence grâce au fichier de contraintes.
+
+
+
+
+\end{document}
